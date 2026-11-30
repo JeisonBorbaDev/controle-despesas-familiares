@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Controle de Despesas</title>
+</head>
+<body>
+    <main>
+        <h1>Controle de Despesas</h1>
+
+        {% if supabase_configured %}
+            <p>Aplicação configurada com sucesso.</p>
+        {% else %}
+            <p>Configure SUPABASE_URL e SUPABASE_ANON_KEY no ambiente.</p>
+        {% endif %}
+
+        <script>
+            window.SUPABASE_URL = {{ supabase_url | tojson }};
+            window.SUPABASE_ANON_KEY = {{ supabase_anon_key | tojson }};
+        </script>
+    </main>
+</body>
+</html>
